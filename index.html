@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ee">
+  <meta name="description" content="Browse comics and manga, organize your shelves, and track your reading with PanelPal.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PanelPal Interactive Demo</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#/discover" aria-label="PanelPal home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Panel<span>Pal</span></a>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <a href="#/discover" data-section="discover">Discover</a>
+        <a href="#/shelves" data-section="shelves">My Shelves</a>
+        <a href="#/insights" data-section="insights">Reading Insights</a>
+        <a href="#/community" data-section="community">Community</a>
+      </nav>
+      <div id="account-nav" class="account-nav"><a class="button small pale" href="#/login">Sign in</a></div>
+    </div>
+  </header>
+  <div class="demo-banner"><div class="wrap">
+    <strong>Interactive demo</strong><span>Fictional catalogue. Changes stay in this browser.</span>
+  </div></div>
+  <main id="main" class="wrap main" tabindex="-1" aria-busy="true"><p class="loading" role="status">Loading PanelPal…</p></main>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <footer class="wrap footer"><a href="#/discover">PanelPal</a><span>A place for your comics and manga.</span></footer>
+</body>
+</html>
