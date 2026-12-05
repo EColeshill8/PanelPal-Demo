@@ -312,7 +312,11 @@ export function createDemoApi(storage) {
     if (section !== 'me') fail(404, 'This action is unavailable in the demo');
     if (sub === 'insights') return insights(state, params);
     if (sub === 'activity') return activity(state, params);
-    if (sub === 'persona') return { persona: { personality_name: 'Archive Reader', persona_description: 'Drawn to maps, mysteries, and illustrated journeys', last_updated: '2025-11-16' } };
+    if (sub === 'persona') return { persona: {
+      personality_name: 'The Fantasy Quest Seeker',
+      persona_description: 'You look for magic with a cost, friendships forged on the road, and quests that lead to worlds worth getting lost in.',
+      last_updated: '2026-12-04'
+    } };
     let result;
     if (sub === 'shelves') result = shelfRequest(state, id, action, method, params, body);
     else if (sub === 'titles') result = personalTitle(state, id, action, method, body);
