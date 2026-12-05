@@ -61,11 +61,26 @@ const books = [
     name: 'The Midnight Repair Desk', type: 'Manga', year: 2026, publisher: 1, author: 2, ongoing: true,
     description: 'The night clerk at a repair desk learns why the same old clock always comes back.',
     genres: ['Mystery', 'Slice of Life'], volumes: [['The Clock That Came Back', 168]]
+  },
+  {
+    name: 'The Oathbound Road', type: 'Manhwa', year: 2025, publisher: 1, author: 2,
+    description: 'Two rival couriers cross a mountain kingdom where every spell costs a memory.',
+    genres: ['Adventure', 'Fantasy'], volumes: [['What the Road Takes', 184]]
+  },
+  {
+    name: 'The Briar Door', type: 'Manga', year: 2026, publisher: 0, author: 0, ongoing: true,
+    description: 'A hedge witch and her oldest friend follow a missing village through a door that only opens at dawn.',
+    genres: ['Adventure', 'Fantasy'], volumes: [['Past the Hedges', 152]]
+  },
+  {
+    name: 'The Glass Familiar', type: 'Comic', year: 2026, publisher: 0, author: 0,
+    description: 'An apprentice borrows a glass fox to solve a disappearance, but the fox takes a small secret with every clue.',
+    genres: ['Fantasy', 'Mystery'], volumes: [['A Secret for a Secret', 144]]
   }
 ];
 
 export const catalogue = books.map((book, i) => ({
-  title_id: `TIT9900${i + 1}`, title_name: book.name, title_type: book.type, t_release_year: book.year,
+  title_id: `TIT99${String(i + 1).padStart(3, '0')}`, title_name: book.name, title_type: book.type, t_release_year: book.year,
   title_status: book.ongoing ? 'Ongoing' : 'Completed', title_description: book.description,
   ...publishers[book.publisher], series_id: series[book.series]?.series_id, series_name: series[book.series]?.series_name,
   genres: book.genres.map(genre_name => ({ genre_name })),
@@ -88,20 +103,40 @@ export const exampleShelves = [
 ];
 
 export function initialState() {
+  const reading = {
+    TIT99001: { status_name: 'Completed', status_date: '2025-11-05' },
+    TIT99007: { status_name: 'Completed', status_date: '2025-11-22' },
+    TIT99011: { status_name: 'Completed', status_date: '2026-09-18' },
+    TIT99009: { status_name: 'Completed', status_date: '2026-11-12' },
+    TIT99006: { status_name: 'Reading', status_date: '2026-11-27' },
+    TIT99010: { status_name: 'Plan to Read', status_date: '2026-12-01' }
+  };
+  const entries = ids => Object.fromEntries(ids.map(id => [id, reading[id].status_date]));
   return {
     nextShelf: 1,
     history: [],
-    reading: {
-      TIT99001: { status_name: 'Completed', status_date: '2025-11-05' },
-      TIT99004: { status_name: 'Reading', status_date: '2025-11-07' },
-      TIT99005: { status_name: 'Plan to Read', status_date: '2025-11-07' }
+    reading,
+    ratings: {
+      TIT99001: {
+        rating_value: 10, rating_date: '2025-11-05', review_date: '2025-11-06', contains_spoiler: false,
+        review_text: 'I came for the impossible lighthouse and stayed for the feeling of finding a whole new coast at the edge of a map.'
+      },
+      TIT99007: { rating_value: 9, rating_date: '2025-11-22' },
+      TIT99011: { rating_value: 9, rating_date: '2026-09-18' },
+      TIT99009: {
+        rating_value: 10, rating_date: '2026-11-12', review_date: '2026-11-13', contains_spoiler: false,
+        review_text: 'A magic system that makes every spell a hard choice. Watching the two couriers learn to trust each other was my favorite part.'
+      }
     },
-    ratings: {},
     shelves: [
       { collection_id: 'reading-history', collection_name: 'Reading History', visibility: 'Private', created_date: '2025-01-10',
-        is_history: true, entries: { TIT99001: '2025-11-05', TIT99004: '2025-11-07', TIT99005: '2025-11-07' } },
-      { collection_id: 'weekend-queue', collection_name: 'Weekend Queue', collection_description: 'A shelf to try adding and copying titles',
-        visibility: 'Private', created_date: '2025-11-07', entries: {} }
+        is_history: true, entries: entries(Object.keys(reading)) },
+      { collection_id: 'magic-has-a-price', collection_name: 'Magic Has a Price',
+        collection_description: 'Favorite fantasy reads about what magic asks of the people who use it',
+        visibility: 'Public', created_date: '2025-11-05', entries: entries(['TIT99001', 'TIT99007', 'TIT99009', 'TIT99011']) },
+      { collection_id: 'next-fantasy-quests', collection_name: 'Next Fantasy Quests',
+        collection_description: 'The worlds I am visiting now and the ones I have lined up next',
+        visibility: 'Private', created_date: '2026-11-27', entries: entries(['TIT99006', 'TIT99010']) }
     ]
   };
 }
